@@ -1,0 +1,55 @@
+data:
+  dataset: hcp
+  n_regions: 80
+  n_subjects: 7
+
+model:
+  dt_ms: 0.1
+  tau_e_ms: 2.5
+  tau_i_ms: 3.75
+  c_ee: 16.0
+  c_ei: 15.0
+  c_ii: 3.0
+  w_ie_initial: 12.0
+  gain: 1.5
+  threshold: 3.0
+  tau_ou_ms: 5.0
+  sigma: 0.01
+  background_input: 1.0
+  global_coupling: 2.0
+
+homeostasis:
+  rho: 0.15
+  eta_burn_in_per_ms: 0.05
+  eta_recovery_per_ms: 0.005
+  burn_in_s: 60
+
+hebbian:
+  eta_c: 0.05
+  decay: 0.05
+  kappa: 1.5
+  equilibration_epochs: 120
+
+lesion:
+  diaschisis: 0.5
+  sites:
+    motor: 0
+    hub: 65
+    peripheral: 68
+
+therapy:
+  target_size: 5
+  amplitude: 1.0
+  session_every_n_epochs: 4
+
+protocol:
+  epoch_s: 30
+  n_epochs: 40
+  bin_ms: 10
+  rest_pool_s: 60
+  seeds: [1, 2, 3, 4, 5]
+
+metrics:
+  primary_density: 0.15
+  densities: [0.10, 0.15, 0.20]
+  louvain_runs: 20
