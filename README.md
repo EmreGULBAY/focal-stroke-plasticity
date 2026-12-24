@@ -4,9 +4,9 @@ Neuroplasticity, Assignment 12.
 
 This repository simulates a focal lesion on an 80 region Human Connectome Project connectome, then follows spontaneous plasticity and a therapy condition with graph measures over time.
 
-## Wilson–Cowan network
+## Wilson Cowan network
 
-Each of the 80 regions is one Wilson–Cowan unit. Region $i$ has an excitatory population $E_i$ and an inhibitory population $I_i$, both kept in $[0, 1]$. The structural weight $C_{ij}$ is the input from region $j$ to region $i$. There are no conduction delays. The equations follow the neurolib Wilson–Cowan model, with a separate inhibitory weight $w_i$ in each region:
+Each of the 80 regions is one Wilson Cowan unit. Region $i$ has an excitatory population $E_i$ and an inhibitory population $I_i$, both kept in $[0, 1]$. The structural weight $C_{ij}$ is the input from region $j$ to region $i$. There are no conduction delays. The equations follow the neurolib Wilson–Cowan model, with a separate inhibitory weight $w_i$ in each region:
 
 $$
 \tau_E \frac{dE_i}{dt}
@@ -22,7 +22,7 @@ $$
 S(x) = \frac{1}{1 + e^{-a(x - \mu)}}
 $$
 
-$G$ is the global coupling and $P_i$ is the external drive. At rest, $P_i = P_0$. The noise $\xi$ is an independent Ornstein–Uhlenbeck process in each population:
+$G$ is the global coupling and $P_i$ is the external drive. At rest, $P_i = P_0$. The noise $\xi$ is an independent Ornstein Uhlenbeck process in each population:
 
 $$
 d\xi = -\frac{\xi}{\tau_{ou}}\,dt + \sigma\, dW
@@ -44,7 +44,7 @@ $$
 | $P_0$ | 1.0 | background input |
 | $G$ | 1.5 | chosen by the Stage 1 sweep |
 | $\rho$ | 0.15 | homeostatic set point |
-| $\eta_h$ | 0.05 / ms, then 0.005 / ms | burn-in, then recovery |
+| $\eta_h$ | 0.05 / ms, then 0.005 / ms | burn in, then recovery |
 
 ## Integration
 
@@ -101,8 +101,8 @@ The script sweeps global coupling, equilibrates the healthy network, and saves `
 
 ## Layout
 
-- `config/experiment.yaml` — every model and protocol parameter
-- `scripts/` — one script per stage
-- `results/` — generated outputs, not stored in git
-- `docs/` — plan, methodology and pilot notes
-- `report/` — the assignment report
+- `config/experiment.yaml`  every model and protocol parameter
+- `scripts/`  one script per stage
+- `results/`  generated outputs, not stored in git
+- `docs/`  plan, methodology and pilot notes
+- `report/`  the assignment report
