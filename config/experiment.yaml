@@ -16,7 +16,7 @@ model:
   tau_ou_ms: 5.0
   sigma: 0.01
   background_input: 1.0
-  global_coupling: 2.0
+  global_coupling: 1.5
 
 homeostasis:
   rho: 0.15
@@ -53,3 +53,13 @@ metrics:
   primary_density: 0.15
   densities: [0.10, 0.15, 0.20]
   louvain_runs: 20
+
+calibration:
+  couplings: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
+  rest_s: 60
+  seed: 1
+  noise_seed: 11
+  min_fit: 0.6
+  max_late_weight_change: 0.01
+  min_late_fc_similarity: 0.99
+  control_epochs: 40
