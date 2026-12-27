@@ -63,3 +63,10 @@ calibration:
   max_late_weight_change: 0.01
   min_late_fc_similarity: 0.99
   control_epochs: 40
+
+stage2:
+  site: motor
+  seed: 1
+  noise_seed: 21
+  silence_drive: -100.0
+  arms: [healthy, frozen, homeo, spont]

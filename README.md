@@ -97,7 +97,17 @@ From the repository root:
 .venv\Scripts\python scripts\calibrate.py
 ```
 
-The script sweeps global coupling, equilibrates the healthy network, and saves `results/calibration/baseline.npz`. It also writes Figure 1 to `docs/figures/figure1_calibration.png`. The run chooses `G = 1.5`, with a fit of 0.707 to the empirical functional connectivity. Later lesion and therapy runs are not in this slice.
+The script sweeps global coupling, equilibrates the healthy network, and saves `results/calibration/baseline.npz`. It also writes Figure 1 to `docs/figures/figure1_calibration.png`. The run chooses `G = 1.5`, with a fit of 0.707 to the empirical functional connectivity.
+
+## Stage 2 lesion and spontaneous plasticity
+
+From the repository root, after Stage 1:
+
+```text
+.venv\Scripts\python scripts\stage2.py
+```
+
+The script loads the healthy baseline, lesions Precentral_L, and runs the healthy, frozen, homeostasis only and spontaneous arms for one seed. It writes the metric table, the frozen and healthy noise floors, and Figure 2.
 
 ## Layout
 
