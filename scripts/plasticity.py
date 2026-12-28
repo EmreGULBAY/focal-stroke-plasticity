@@ -23,6 +23,16 @@ def simulate(state, connectome, coupling, drive, config, eta, seconds):
     return state, np.vstack(bins)
 
 
+def simulate_session(state, connectome, coupling, drive, nodes, amplitude, config, eta, seconds):
+    bins = []
+    for second in range(seconds):
+        current = np.array(drive, dtype=float, copy=True)
+        current[nodes] += amplitude * (0.5 if second % 2 == 0 else -0.5)
+        state, activity = run_chunk(state, connectome, coupling, current, config, eta, 1)
+        bins.append(activity)
+    return state, np.vstack(bins)
+
+
 def hebbian_step(connectome, fc, scaffold, config):
     eta_c = config["hebbian"]["eta_c"]
     decay = config["hebbian"]["decay"]

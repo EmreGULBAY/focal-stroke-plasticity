@@ -70,3 +70,10 @@ stage2:
   noise_seed: 21
   silence_drive: -100.0
   arms: [healthy, frozen, homeo, spont]
+
+stage3:
+  site: motor
+  seed: 1
+  noise_seed: 21
+  silence_drive: -100.0
+  arms: [homeo, spont, therapy, sham]

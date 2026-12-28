@@ -109,6 +109,14 @@ From the repository root, after Stage 1:
 
 The script loads the healthy baseline, lesions Precentral_L, and runs the healthy, frozen, homeostasis only and spontaneous arms for one seed. It writes the metric table, the frozen and healthy noise floors, and Figure 2.
 
+## Stage 3 therapy
+
+```text
+.venv\Scripts\python scripts\stage3.py
+```
+
+The script lesions Precentral_L and runs homeostasis only, spontaneous recovery, therapy and sham for one seed. Therapy applies a zero mean drive to the five strongest neighbours of the lesion. Sham applies the same drive to five other regions. The script writes Figure 3 and Figure 4.
+
 ## Layout
 
 - `config/experiment.yaml`  every model and protocol parameter
