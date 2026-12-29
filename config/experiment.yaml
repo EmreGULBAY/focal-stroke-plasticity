@@ -77,3 +77,11 @@ stage3:
   noise_seed: 21
   silence_drive: -100.0
   arms: [homeo, spont, therapy, sham]
+
+stage4:
+  sites: [motor, hub, peripheral]
+  arms: [healthy, frozen, homeo, spont, therapy, sham]
+  noise_seed_offset: 20
+  silence_drive: -100.0
+  workers: 8
+  figure_site: motor

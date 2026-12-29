@@ -117,6 +117,34 @@ The script loads the healthy baseline, lesions Precentral_L, and runs the health
 
 The script lesions Precentral_L and runs homeostasis only, spontaneous recovery, therapy and sham for one seed. Therapy applies a zero mean drive to the five strongest neighbours of the lesion. Sham applies the same drive to five other regions. The script writes Figure 3 and Figure 4.
 
+## Stage 4 full grid
+
+From the repository root, after Stage 1:
+
+```text
+.venv\Scripts\python scripts\stage4.py
+```
+
+The script runs all six arms at the three lesion sites (Precentral_L, Precuneus_R and Heschl_L) for five seeds. Every seed starts from the same Stage 1 baseline and sets its own noise and sham regions. The healthy arm is simulated once per seed and scored on each site's 79 surviving regions. Graph metrics are computed at 10, 15 and 20 percent density.
+
+Runs are spread over 8 workers; `--workers 4` changes that. Each finished run is saved in `results/stage4/runs/`, so rerunning the command after an interruption continues with the missing runs. `--summarize-only` rebuilds the tables from saved runs.
+
+| File in `results/stage4/` | Contents |
+|---|---|
+| `stage4_metrics.csv` | every metric for each site, arm, seed, cycle and density |
+| `stage4_summary.csv` | mean and standard deviation across seeds |
+| `stage4_noise.csv` | noise floor from the frozen and healthy arms |
+| `stage4_contrasts.csv` | paired within seed differences at the last cycle |
+| `stage4_centrality.csv` | node strength and its change from the baseline at the last cycle |
+
+## Figures
+
+```text
+.venv\Scripts\python scripts\figures.py
+```
+
+This regenerates Figures 1 to 5 and a supplementary density figure from the saved Stage 1 and Stage 4 results. Figures are written to `docs/figures/` and copied to `results/figures/`.
+
 ## Layout
 
 - `config/experiment.yaml`  every model and protocol parameter

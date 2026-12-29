@@ -57,8 +57,10 @@ def compute_metrics(
     modules,
     baseline_strength,
     config,
+    density=None,
 ):
-    density = config["metrics"]["primary_density"]
+    if density is None:
+        density = config["metrics"]["primary_density"]
     louvain_runs = config["metrics"]["louvain_runs"]
     pairs = np.zeros(fc.shape, dtype=bool)
     pairs[np.ix_(keep, keep)] = True
@@ -71,6 +73,8 @@ def compute_metrics(
     if communities is None or len(communities) != len(keep):
         communities, _ = baseline_modules(fc, keep, density, louvain_runs)
     strength = node_strength(fc, keep)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        participation = float(np.nanmean(bct.participation_coef(weighted, communities)))
     rank = spearmanr(strength[keep], baseline_strength[keep]).correlation
     gain = strength - baseline_strength
     top_gain = [int(index) for index in keep[np.argsort(gain[keep])[::-1][:5]]]
@@ -83,7 +87,7 @@ def compute_metrics(
         "clustering": float(np.mean(bct.clustering_coef_bu(binary))),
         "efficiency": float(bct.efficiency_bin(binary)),
         "betweenness": float(np.mean(bct.betweenness_bin(binary))),
-        "participation": float(np.nanmean(bct.participation_coef(weighted, communities))),
+        "participation": participation,
         "strength_rank": float(rank) if rank == rank else 0.0,
         "target_fc": float(target_block[target_index].mean()),
         "target_weight": float(weights[np.ix_(target, target)].sum()),
