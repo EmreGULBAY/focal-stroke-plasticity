@@ -145,6 +145,11 @@ Runs are spread over 8 workers; `--workers 4` changes that. Each finished run is
 
 This regenerates Figures 1 to 5 and a supplementary density figure from the saved Stage 1 and Stage 4 results. Figures are written to `docs/figures/` and copied to `results/figures/`.
 
+## Stage 5 report
+
+The report is `report/report.md`, with the figures it uses in `report/figures/`. After Stage 1 and Stage 4 have been run and the figures regenerated.
+
+
 ## Layout
 
 - `config/experiment.yaml`  every model and protocol parameter
